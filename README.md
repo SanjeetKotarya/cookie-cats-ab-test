@@ -4,20 +4,28 @@ This project looks at whether moving Cookie Cats' first gate from level 30 to
 level 40 changed player retention. I used the public Cookie Cats A/B test
 dataset and Python to compare the two groups.
 
+**Recommendation:** Don't move the gate to level 40 yet. Keep it at level 30,
+check how players were assigned, and rerun the test if there was a fault.
+
 ## What I found
 
-Seven-day retention was 19.02% for gate 30 and 18.20% for gate 40. The
-difference (gate 40 minus gate 30) was **-0.82 percentage points** (95% CI:
--1.33 to -0.31; two-proportion z-test p = 0.0016).
+| Metric | gate_30 | gate_40 | p-value |
+|---|---:|---:|---:|
+| 7-day retention | 19.02% | 18.20% | 0.0016 |
+| 1-day retention | 44.82% | 44.23% | 0.0744 |
+| Median game rounds | 17 | 16 | 0.0502 |
+
+The 7-day retention difference (gate 40 minus gate 30) was **-0.82 percentage
+points** (95% CI: -1.33 to -0.31). The Mann-Whitney U test for game rounds
+compares the groups' distributions, not their medians; p = 0.0502 is just
+above the 0.05 threshold.
 
 ![7-day retention by gate position](images/retention_7.png)
 
-That result is worth investigating, but it is not a clean basis for a product
-decision: the group split differs significantly from the expected 50/50
-allocation (sample-ratio mismatch p = 0.0086). The assignment process should
-be checked before treating the retention difference as causal. This dataset
-also has no revenue data, so it cannot answer whether either version affected
-purchases.
+The group split differs from the expected 50/50 allocation (sample-ratio
+mismatch p = 0.0086), so check the assignment process before treating the
+retention difference as causal. The dataset has no revenue data, so it cannot
+show whether either version affected purchases.
 
 ## Analysis
 
@@ -26,7 +34,9 @@ Mann–Whitney U test to compare game rounds, which are strongly right-skewed.
 Day-7 retention is the main outcome; the other comparisons are supporting
 evidence. The notebook keeps every player in the retention analysis and
 checks the unusually high game-rounds value separately for the engagement
-analysis.
+analysis. The Kaggle dataset page does not specify the observation window for
+`sum_gamerounds`, so this project does not assume one. The `gate_30` mean of
+52.46 includes the 49,854-round player; without that player, it is 51.34.
 
 ## Run the notebook
 
